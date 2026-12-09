@@ -1,10 +1,10 @@
-# Reddit Sarcasm Detection
+# Are You Being Sarcastic? — Reddit Sarcasm Classifier
 
-A machine learning project investigating sarcasm detection
-in Reddit comments using sentence transformer embeddings, a custom
-neural network, and LLM-based classification.
+An independent machine learning project comparing embedding-based
+neural networks against LLM-based approaches for sarcasm detection
+in Reddit comments.
 
-## Technologies Used
+## Technologies
 
 - Python
 - PyTorch
@@ -16,30 +16,34 @@ neural network, and LLM-based classification.
 
 ## Methodology
 
-- Preprocessed and sampled a large-scale Reddit sarcasm dataset.
-- Generated 768-dimensional sentence embeddings using MPNet.
-- Trained a custom multilayer perceptron (MLP) for binary classification.
-- Evaluated zero-shot classification using Qwen3-VL-2B-Instruct.
-- Analyzed model performance, confusion matrices, and misclassifications.
+- Preprocessed a balanced dataset of 140,000 Reddit comments.
+- Generated 768-dimensional embeddings using MPNet.
+- Trained a custom multilayer perceptron (MLP).
+- Evaluated zero-shot and few-shot prompting using Qwen3-VL-2B-Instruct.
+- Investigated the impact of incorporating parent-comment context.
 
 ## Results
 
-| Model | Accuracy | Macro-F1 | Test Samples |
-|---|---:|---:|---:|
-| MPNet + MLP | 71.46% | 0.7145 | 20,000 |
-| Qwen3-VL | 62.00% | 0.6052 | 150 |
+| Approach | Accuracy |
+|---|---:|
+| MPNet + MLP | 71.5% |
+| Qwen LLM (Zero-Shot) | 62% |
+| Qwen LLM (Few-Shot) | ~56% |
 
-Note: The models were evaluated on different sample sizes, limiting
-direct performance comparisons.
+The trained embedding-based classifier achieved the highest accuracy.
+Few-shot prompting and direct parent-comment concatenation did not
+improve performance.
 
-## Project Files
-
-- [Jupyter Notebook](reddit_sarcasm.ipynb)
-- [Research Poster (PDF)](Proj5Poster.pdf)
+The MLP and LLM were evaluated on different sample sizes, limiting
+direct comparisons.
 
 ## Research Poster
 
-![Research Poster](research_poster.png)
+[View Research Poster (PDF)](Proj5Poster.pdf)
+
+## Implementation
+
+[View Jupyter Notebook](reddit_sarcasm.ipynb)
 
 ## Author
 
