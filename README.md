@@ -34,7 +34,7 @@ direct performance comparisons.
 
 ## Project Files
 
-- [Jupyter Notebook](sarcasm_detection.ipynb)
+- [Jupyter Notebook](reddit_sarcasm.ipynb)
 - [Research Poster (PDF)](Proj5Poster.pdf)
 
 ## Research Poster
